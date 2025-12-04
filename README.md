@@ -17,7 +17,7 @@ The project provides experimental validation for the SAOKD protocol using discre
 
 ## Part 1: Network Simulation (ns-3)
 
-This script simulates the handshake latency, bandwidth usage, and ARP overhead on a constrained 1 Mbps 6LoWPAN link.
+This script simulates the handshake latency, bandwidth usage, and ARP overhead on a constrained 250kbps link.
 
 ### Prerequisites
 
