@@ -11,11 +11,11 @@ using namespace ns3;
 NS_LOG_COMPONENT_DEFINE ("SAOKD_Protocol");
 
 // --- PROTOCOL CONSTANTS ---
-const uint32_t SIZE_MSG_INIT    = 145;
-const uint32_t SIZE_MSG_NOTIFY  = 128;
-const uint32_t SIZE_MSG_ACCEPT  = 113;
-const uint32_t SIZE_MSG_KEYMAT  = 304;
-const uint32_t SIZE_MSG_EXCHANGE= 64;
+const uint32_t SIZE_MSG_INIT     = 137; // Phase 1: CA -> Server
+const uint32_t SIZE_MSG_NOTIFY   = 137; // Phase 2: Server -> CB
+const uint32_t SIZE_MSG_ACCEPT   = 97;  // Phase 2: CB -> Server
+const uint32_t SIZE_MSG_KEYMAT   = 313; // Phase 3: Key Material (Share + Context)
+const uint32_t SIZE_MSG_EXCHANGE = 60;  // Phase 5: Peer-to-Peer Exchange
 
 // --- PROCESSING DELAYS ---
 const Time DELAY_HASH_COMMIT    = MicroSeconds(100);
@@ -187,7 +187,7 @@ int main (int argc, char *argv[])
     nodes.Create (3);
     
     CsmaHelper csma;
-    csma.SetChannelAttribute ("DataRate", StringValue ("1Mbps"));
+    csma.SetChannelAttribute ("DataRate", StringValue ("250kbps"));
     csma.SetChannelAttribute ("Delay", TimeValue (MilliSeconds (2)));
     
     NetDeviceContainer devices = csma.Install (nodes);
@@ -220,7 +220,7 @@ int main (int argc, char *argv[])
     clientBSocket->SetRecvCallback (MakeCallback (&ReceiveB));
     
     // --- ANIMATION ---
-    AnimationInterface anim ("saokd-animation2.xml");
+    AnimationInterface anim ("saokd-animation4.xml");
     anim.SetConstantPosition (nodes.Get(0), 10.0, 50.0);
     anim.SetConstantPosition (nodes.Get(1), 50.0, 20.0);
     anim.SetConstantPosition (nodes.Get(2), 90.0, 50.0);
