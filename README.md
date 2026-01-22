@@ -1,6 +1,6 @@
 # SAOKD: Server-Assisted Oblivious Key Distribution for IoT
 
-This repository contains the simulation scripts and reproducibility artifacts for the paper: **"Server-Aided Oblivious Key Distribution for Resource-Constrained Post-Quantum IoT Devices."**
+This repository contains the simulation scripts and reproducibility artifacts for the paper: **"Server-Assisted Oblivious Key Distribution for Resource-Constrained Post-Quantum IoT Devices."**
 
 The project provides experimental validation for the SAOKD protocol using discrete-event network simulation (**ns-3**) to measure End-to-End latency, protocol overhead, and feasibility on constrained IoT networks.
 
